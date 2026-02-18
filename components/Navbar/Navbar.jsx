@@ -125,7 +125,7 @@ export default function Navbar() {
                         <div className="bg-gray-50 p-6 rounded-lg">
                             <p className="text-[#D50000] font-black text-xs uppercase mb-2 italic">Consultation</p>
                             <p className="text-gray-500 text-sm mb-4 leading-relaxed">Need a customized safety design?</p>
-                            <Link href="/consult" className="text-[#111] text-xs font-bold border-b-2 border-[#D50000] pb-1">Book Now</Link>
+                            <Link href="/contact" className="text-[#111] text-xs font-bold border-b-2 border-[#D50000] pb-1">Book Now</Link>
                         </div>
                     </div>
                 </div>
@@ -197,7 +197,7 @@ function MegaColumn({ title, items }) {
             <ul className="space-y-3">
                 {items.map((item, index) => (
                     <li key={index}>
-                        <Link href="#" className="text-sm text-gray-500 hover:text-[#D50000] transition-all duration-200 block group flex items-center gap-2">
+                        <Link href={`/products?category=${item}`} className="text-sm text-gray-500 hover:text-[#D50000] transition-all duration-200 block group flex items-center gap-2">
                             <span className="w-0 h-[1px] bg-[#D50000] transition-all duration-300 group-hover:w-4"></span>
                             {item}
                         </Link>
