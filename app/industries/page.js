@@ -1,6 +1,8 @@
+import IndustriesPage from "@/components/Layout/Pages/IndustriesPage/IndustriesPage"
+
 const page = () => {
   return (
-    <div>page</div>
+    <IndustriesPage />
   )
 }
 
