@@ -1,130 +1,149 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
 const companyStats = [
-    { label: "Established", value: 1991, suffix: "" },
     { label: "Global Talent", value: 1200, suffix: "+" },
     { label: "Strategic Offices", value: 25, suffix: "" },
     { label: "Projects Delivered", value: 5000, suffix: "+" },
     { label: "Safety Awards", value: 50, suffix: "+" },
 ];
 
+function Counter({ value, direction = "up" }) {
+    const ref = useRef(null);
+    const motionValue = useMotionValue(direction === "down" ? value : 0);
+    const springValue = useSpring(motionValue, {
+        damping: 60,
+        stiffness: 100,
+    });
+    const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+    useEffect(() => {
+        if (isInView) {
+            motionValue.set(value);
+        }
+    }, [motionValue, isInView, value]);
+
+    useEffect(() => {
+        springValue.on("change", (latest) => {
+            if (ref.current) {
+                ref.current.textContent = Intl.NumberFormat("en-US").format(
+                    Math.floor(latest)
+                );
+            }
+        });
+    }, [springValue]);
+
+    return <span ref={ref} />;
+}
+
 export default function CompanyDetails() {
-    const [counters, setCounters] = useState(companyStats.map(() => 0));
-    const [hasAppeared, setHasAppeared] = useState(false);
-    const sectionRef = useRef(null);
-
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) setHasAppeared(true);
-            },
-            { threshold: 0.3 }
-        );
-        if (sectionRef.current) observer.observe(sectionRef.current);
-        return () => observer.disconnect();
-    }, []);
-
-    useEffect(() => {
-        if (!hasAppeared) return;
-        const durations = 2000;
-        const frameRate = 1000 / 60;
-        const totalFrames = durations / frameRate;
-
-        const timer = setInterval(() => {
-            setCounters((prev) => {
-                const finished = prev.every((val, i) => val >= companyStats[i].value);
-                if (finished) {
-                    clearInterval(timer);
-                    return prev;
-                }
-                return prev.map((currentVal, i) => {
-                    const target = companyStats[i].value;
-                    const increment = target / totalFrames;
-                    return Math.min(Math.ceil(currentVal + increment), target);
-                });
-            });
-        }, frameRate);
-
-        return () => clearInterval(timer);
-    }, [hasAppeared]);
+    const containerRef = useRef(null);
 
     return (
-        <section ref={sectionRef} className="py-24 bg-[#f5f5f5] text-[#111111] overflow-hidden">
+        <section ref={containerRef} className="py-24 lg:py-40 bg-white text-[#0a0a0a] overflow-hidden">
             <div className="max-w-7xl mx-auto px-6 lg:px-12">
-                <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
+                <div className="grid lg:grid-cols-12 gap-16 items-start">
 
-                    {/* Left Side: Image */}
-                    <div className="lg:w-1/2 relative">
-                        <div className="absolute -top-6 -left-6 w-32 h-32 border-t-2 border-l-2 border-[#D50000] z-0 hidden md:block" />
-
-                        <div className="relative z-10 rounded-none overflow-hidden group">
-                            <Image
-                                src="/images/homepage/about-company/company.jpg"
-                                alt="Our Headquarters"
-                                width={800}
-                                height={600}
-                                className="object-cover grayscale hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100"
-                            />
-                            <div className="absolute bottom-0 right-0 bg-[#D50000] p-6 hidden md:block">
-                                <p className="text-sm font-black tracking-widest uppercase text-white">Since 1991</p>
-                            </div>
-                        </div>
-
-                        <span className="absolute -bottom-10 -right-10 text-[120px] font-black text-black/5 select-none hidden lg:block">
-                            ESTB
-                        </span>
-                    </div>
-
-                    {/* Right Side: Content */}
-                    <div className="lg:w-1/2">
-                        <div className="space-y-6">
-                            <div className="space-y-2">
-                                <p className="text-[#D50000] font-black uppercase tracking-[0.4em] text-xs">
-                                    Our Legacy
-                                </p>
-                                <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight leading-none">
-                                    Engineering a <br />
-                                    <span className="text-gray-500">Safer Tomorrow.</span>
-                                </h2>
-                            </div>
-
-                            <p className="text-gray-700 text-lg leading-relaxed max-w-xl">
-                                We are a global leader in industrial safety solutions, delivering
-                                <span className="font-medium text-[#111111]"> world-class fire protection</span> and
-                                engineering excellence. Our commitment to innovation drives us to protect
-                                critical infrastructure across 25+ countries.
+                    {/* LEFT CONTENT (Column 1-5) */}
+                    <div className="lg:col-span-5 space-y-10">
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.8 }}
+                        >
+                            <p className="text-red-600 font-bold uppercase tracking-[0.5em] text-[10px] mb-4">
+                                Our Footprint
                             </p>
+                            <h2 className="text-5xl lg:text-6xl font-black leading-[0.9] uppercase tracking-tighter italic">
+                                34 Years <br />
+                                <span className="text-gray-300 not-italic">of Precision.</span>
+                            </h2>
+                        </motion.div>
 
-                            <div className="pt-8 grid grid-cols-2 gap-y-10 gap-x-6 border-t border-gray-300">
-                                {companyStats.slice(1).map((stat, index) => (
-                                    <div key={index} className="flex flex-col">
-                                        <div className="flex items-baseline gap-1">
-                                            <span className="text-4xl md:text-5xl font-black tracking-tighter text-[#111111]">
-                                                {counters[index + 1]}
-                                            </span>
-                                            <span className="text-[#D50000] text-2xl font-bold">
-                                                {stat.suffix}
-                                            </span>
-                                        </div>
-                                        <p className="uppercase tracking-[0.2em] text-[10px] font-bold text-gray-500 mt-2">
-                                            {stat.label}
-                                        </p>
-                                    </div>
-                                ))}
-                            </div>
+                        <motion.p
+                            initial={{ opacity: 0 }}
+                            whileInView={{ opacity: 1 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.3 }}
+                            className="text-lg text-gray-600 font-light leading-relaxed border-l-2 border-red-600 pl-8"
+                        >
+                            Since 1991, we have evolved from a specialized engineering firm into a
+                            <span className="text-black font-semibold"> global authority </span>
+                            on life safety. We don't just mitigate risk; we engineer certainty for the
+                            world's most complex industrial environments.
+                        </motion.p>
 
-                            <div className="pt-10">
-                                <Link href="/about" className="group flex items-center gap-4 text-xs font-black uppercase tracking-widest hover:text-[#D50000] transition-colors">
-                                    Read our full story
-                                    <span className="w-8 h-[1px] bg-[#111111] group-hover:bg-[#D50000] group-hover:w-12 transition-all" />
-                                </Link>
-                            </div>
+                        <div className="pt-6">
+                            <Link href="/about" className="group inline-flex items-center gap-6 text-[11px] font-black uppercase tracking-[0.3em]">
+                                Explore Our History
+                                <div className="w-12 h-12 rounded-full border border-black/10 flex items-center justify-center group-hover:bg-red-600 group-hover:border-red-600 group-hover:text-white transition-all duration-500">
+                                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z" fill="currentColor" />
+                                    </svg>
+                                </div>
+                            </Link>
                         </div>
                     </div>
+
+                    {/* RIGHT VISUALS & STATS (Column 7-12) */}
+                    <div className="lg:col-span-7 relative">
+                        {/* The "Ghost" Watermark */}
+                        <span className="absolute -top-20 -right-10 text-[180px] font-black text-black/[0.03] select-none leading-none pointer-events-none">
+                            DATA
+                        </span>
+
+                        <div className="grid grid-cols-2 gap-x-4 gap-y-16 relative z-10">
+                            {/* Main Image Container */}
+                            <motion.div
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                whileInView={{ opacity: 1, scale: 1 }}
+                                transition={{ duration: 1 }}
+                                viewport={{ once: true }}
+                                className="col-span-2 mb-8"
+                            >
+                                <div className="relative aspect-[16/9] overflow-hidden grayscale hover:grayscale-0 transition-all duration-1000 border border-black/5">
+                                    <Image
+                                        src="/images/homepage/about-company/company.jpg"
+                                        alt="Infrastructure"
+                                        fill
+                                        className="object-cover transition-transform duration-700 hover:scale-105"
+                                    />
+                                    <div className="absolute top-0 left-0 bg-red-600 text-white px-6 py-2 text-[10px] font-bold uppercase tracking-widest">
+                                        Legacy Excellence
+                                    </div>
+                                </div>
+                            </motion.div>
+
+                            {/* Staggered Stats */}
+                            {companyStats.map((stat, index) => (
+                                <motion.div
+                                    key={index}
+                                    initial={{ opacity: 0, y: 30 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: index * 0.1, duration: 0.8 }}
+                                    viewport={{ once: true }}
+                                    className={`flex flex-col ${index % 2 !== 0 ? 'mt-12' : ''}`}
+                                >
+                                    <div className="flex items-baseline gap-1">
+                                        <h3 className="text-6xl font-light tracking-tighter">
+                                            <Counter value={stat.value} />
+                                        </h3>
+                                        <span className="text-2xl font-bold text-red-600">{stat.suffix}</span>
+                                    </div>
+                                    <p className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-400 mt-4 max-w-[120px] leading-relaxed">
+                                        {stat.label}
+                                    </p>
+                                    <div className="w-8 h-[2px] bg-red-600 mt-4" />
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>

@@ -21,6 +21,7 @@ export default function Navbar() {
     }, [isOpen]);
 
     const navLinks = [
+        { name: "Home", href: "/" },
         { name: "About Us", href: "/about" },
         { name: "Industries", href: "/industries" },
         { name: "Projects", href: "/projects" },
