@@ -9,7 +9,6 @@ export async function generateStaticParams() {
     ];
 };
 
-
 const page = () => {
     return (
         <div>

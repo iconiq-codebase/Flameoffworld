@@ -6,10 +6,38 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const CareerContent = () => {
     const jobs = [
-        { id: 1, title: "Senior Fire Safety Engineer", department: "Engineering", location: "Dubai, UAE", description: "Lead fire safety system design and implementation for large industrial projects." },
-        { id: 2, title: "Project Manager", department: "Project Management", location: "Abu Dhabi, UAE", description: "Manage project delivery for offshore and commercial safety systems." },
-        { id: 3, title: "Electrical Engineer", department: "Engineering", location: "UK", description: "Design and oversee electrical systems for commercial projects." },
-        { id: 4, title: "HR Specialist", department: "Human Resources", location: "Dubai, UAE", description: "Manage talent acquisition and employee relations." },
+        {
+            id: 1,
+            title: "Senior Fire Safety Engineer",
+            slug: "senior-fire-safety-engineer",
+            department: "Engineering",
+            location: "Dubai, UAE",
+            description: "Lead fire safety system design and implementation for large industrial projects."
+        },
+        {
+            id: 2,
+            title: "Project Manager",
+            slug: "project-manager",
+            department: "Project Management",
+            location: "Abu Dhabi, UAE",
+            description: "Manage project delivery for offshore and commercial safety systems."
+        },
+        {
+            id: 3,
+            title: "Electrical Engineer",
+            slug: "electrical-engineer",
+            department: "Engineering",
+            location: "UK",
+            description: "Design and oversee electrical systems for commercial projects."
+        },
+        {
+            id: 4,
+            title: "HR Specialist",
+            slug: "hr-specialist",
+            department: "Human Resources",
+            location: "Dubai, UAE",
+            description: "Manage talent acquisition and employee relations."
+        },
     ];
 
     const departments = ["All", ...Array.from(new Set(jobs.map((j) => j.department)))];
@@ -121,7 +149,7 @@ const CareerContent = () => {
                                 {/* Action */}
                                 <div className="lg:col-span-2 lg:text-right">
                                     <Link
-                                        href={`/careers/apply/${job.id}`}
+                                        href={`/careers/apply/${job.slug}`}
                                         className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] border-b-2 border-black pb-1 group-hover:border-red-600 group-hover:text-red-600 transition-all"
                                     >
                                         View Position <span>→</span>

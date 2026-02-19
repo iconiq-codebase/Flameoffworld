@@ -1,7 +1,7 @@
 "use client";
 
 import CareerHero from "./CareerHero/CareerHero";
-import CareerContent from "./CareerHero/CareerContent/CareerContent";
+import CareerContent from "./CareerContent/CareerContent";
 
 export default function CareerPage() {
 
