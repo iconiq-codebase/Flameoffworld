@@ -1,7 +1,9 @@
+import ContactPage from "@/components/Layout/Pages/ContactPage/ContactPage"
+
 const page = () => {
-  return (
-    <div>page</div>
-  )
+    return (
+        <ContactPage />
+    )
 }
 
 export default page
