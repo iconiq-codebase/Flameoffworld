@@ -96,7 +96,7 @@ export default function ManufacturingSection() {
                             whileHover={{ scale: 1.05 }}
                             className="inline-flex items-center justify-center bg-red-600 text-white font-bold uppercase tracking-widest text-[10px] px-12 py-5 rounded-sm hover:bg-black transition-colors duration-500"
                         >
-                            Download Industrial Catalog
+                            Explore Solutions <span className="ml-2">→</span>
                         </motion.a>
                     </div>
 

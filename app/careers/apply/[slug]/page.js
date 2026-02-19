@@ -11,7 +11,6 @@ export async function generateStaticParams() {
 }
 
 export default async function Page({ params }) {
-  console.log("Page params:", params); // Debugging log
   // ✅ Await params if it's a Promise
   const resolvedParams = await params;
   const slug = resolvedParams.slug;

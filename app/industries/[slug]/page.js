@@ -6,15 +6,17 @@ export async function generateStaticParams() {
         { slug: "airports" },
         { slug: "hospitals" },
         { slug: "manufacturing" },
-        { slug: "commercial-buildings" },
-        { slug: "government-projects" },
+        { slug: "commercial" },
+        { slug: "government" },
     ];
 }
 
-const Page = () => {
-    return (
-        <IndustriesDetailPage />
-    );
+const Page = async({ params }) => {
+  const resolvedParams = await params;
+  const slug = resolvedParams.slug;
+  return (
+    <IndustriesDetailPage slug={slug} />
+  );
 };
 
 export default Page;

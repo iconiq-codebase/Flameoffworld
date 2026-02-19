@@ -73,7 +73,7 @@ export default function ContactHero() {
                             className="absolute right-0 top-0 w-[80%] h-[450px] rounded-sm overflow-hidden shadow-2xl z-10"
                         >
                             <Image
-                                src="/images/contact-page/hero-section/industrial-hero-large.jpg" // Replace with a high-end shot of a refinery or rig
+                                src="/images/contact-page/hero-section/industrial-hero-large.png" // Replace with a high-end shot of a refinery or rig
                                 alt="Industrial Facility"
                                 fill
                                 className="object-cover"
@@ -88,7 +88,7 @@ export default function ContactHero() {
                             className="absolute left-0 bottom-0 w-[50%] h-[300px] rounded-sm overflow-hidden shadow-2xl z-20 border-[12px] border-white"
                         >
                             <Image
-                                src="/images/contact-page/hero-section/technical-detail.jpg" // Replace with a detail shot of safety tech or an engineer
+                                src="/images/contact-page/hero-section/technical-detail.png" // Replace with a detail shot of safety tech or an engineer
                                 alt="Technical Detail"
                                 fill
                                 className="object-cover"

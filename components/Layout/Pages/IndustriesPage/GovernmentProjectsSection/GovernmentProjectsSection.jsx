@@ -61,7 +61,7 @@ export default function GovernmentProjectsSection() {
                             ))}
                         </div>
                         <motion.a
-                            href="/industries/commercial"
+                            href="/industries/government"
                             whileHover={{ x: 10 }}
                             className="group inline-flex items-center gap-12 bg-[#111] text-white pl-10 pr-4 py-4 rounded-full transition-all duration-500"
                         >

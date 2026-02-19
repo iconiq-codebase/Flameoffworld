@@ -1,7 +1,16 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { FaShieldAlt, FaCogs, FaFireExtinguisher, FaCheckCircle } from "react-icons/fa";
+import {
+    FaShieldAlt,
+    FaCogs,
+    FaFireExtinguisher,
+    FaCheckCircle,
+    FaPlane,
+    FaBroadcastTower,
+    FaHospital,
+    FaBuilding
+} from "react-icons/fa";
 
 export default function SolutionsProvidedSection({ data }) {
     const iconMap = {
@@ -9,6 +18,11 @@ export default function SolutionsProvidedSection({ data }) {
         FaCogs: FaCogs,
         FaFireExtinguisher: FaFireExtinguisher,
         FaCheckCircle: FaCheckCircle,
+        FaPlane: FaPlane,
+        FaBroadcastTower: FaBroadcastTower,
+        FaHospital: FaHospital,
+        FaBuilding: FaBuilding,
+        
     };
 
     return (
