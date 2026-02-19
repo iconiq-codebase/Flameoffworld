@@ -92,10 +92,9 @@ export default function Footer() {
         {/* Global Footer Bottom */}
         <div className="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex flex-wrap justify-center gap-6 text-[10px] font-bold uppercase tracking-widest text-gray-500">
-            <Link href="#" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link href="#" className="hover:text-white transition-colors">Terms of Service</Link>
-            <Link href="#" className="hover:text-white transition-colors">Compliance</Link>
-            <Link href="#" className="hover:text-white transition-colors">Ethics & Conduct</Link>
+            <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <Link href="/terms-of-service" className="hover:text-white transition-colors">Terms of Service</Link>
+            <Link href="/sitemap" className="hover:text-white transition-colors">SiteMap</Link>
           </div>
 
           <p className="text-[10px] font-bold uppercase tracking-widest text-gray-600">
