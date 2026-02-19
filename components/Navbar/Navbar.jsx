@@ -52,8 +52,6 @@ export default function Navbar() {
                     </div>
                     <div className="flex gap-4 font-bold">
                         <Link href="/careers" className="hover:text-white transition-colors">Careers</Link>
-                        <span className="text-gray-700">|</span>
-                        <Link href="/contact" className="hover:text-white transition-colors">Support</Link>
                     </div>
                 </div>
 

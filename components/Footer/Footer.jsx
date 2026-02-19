@@ -40,7 +40,7 @@ export default function Footer() {
             <ul className="space-y-4">
               {["Fire Alarm Systems", "Suppression Systems", "Security & Surveillance", "Hazardous Gas Detection", "Industrial PPE"].map((item) => (
                 <li key={item}>
-                  <Link href="#" className="group flex items-center gap-2 text-gray-400 hover:text-white text-sm transition-all">
+                  <Link href={`/products?category=${item.toLowerCase().replace(/\s+/g, '-')}`} className="group flex items-center gap-2 text-gray-400 hover:text-white text-sm transition-all">
                     <FaChevronRight className="text-[8px] text-[#D50000] opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all" />
                     {item}
                   </Link>
