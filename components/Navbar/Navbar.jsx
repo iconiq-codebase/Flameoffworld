@@ -25,7 +25,7 @@ export default function Navbar() {
         { name: "About Us", href: "/about" },
         { name: "Industries", href: "/industries" },
         { name: "Projects", href: "/projects" },
-        { name: "Global", href: "/global" },
+        { name: "News/Media", href: "/blogs" },
     ];
 
     return (

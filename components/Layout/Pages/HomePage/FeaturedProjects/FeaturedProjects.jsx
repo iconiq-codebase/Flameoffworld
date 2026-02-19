@@ -12,7 +12,7 @@ const projects = [
         description: "Comprehensive fire suppression for high-risk manufacturing.",
         category: "Manufacturing",
         location: "Singapore",
-        link: "/projects/project1"
+        link: "/projects"
     },
     {
         title: "Oil & Gas Safety Systems",
@@ -20,7 +20,7 @@ const projects = [
         description: "Explosion-proof security across multiple refineries.",
         category: "Oil & Gas",
         location: "Dubai, UAE",
-        link: "/projects/project2"
+        link: "/projects"
     },
     {
         title: "Healthcare Safety Upgrade",
@@ -28,7 +28,7 @@ const projects = [
         description: "Advanced life safety systems for regional medical hubs.",
         category: "Healthcare",
         location: "Riyadh, KSA",
-        link: "/projects/project3"
+        link: "/projects"
     },
     {
         title: "Maritime Protection",
@@ -36,7 +36,7 @@ const projects = [
         description: "Corrosion-resistant safety for offshore shipyards.",
         category: "Maritime",
         location: "Doha, Qatar",
-        link: "/projects/project4"
+        link: "/projects"
     },
 ];
 
