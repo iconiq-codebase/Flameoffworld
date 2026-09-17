@@ -59,7 +59,7 @@ export default function Navbar() {
                 <div className="max-w-7xl mx-auto flex justify-between items-center px-6 lg:px-12 py-5">
 
                     <Link href="/" className="text-2xl font-black tracking-tighter text-[#111]">
-                        FLAME<span className="text-[#D50000]">OF</span>WORLD
+                        FLAME<span className="text-[#D50000]">OFF</span>WORLD
                     </Link>
 
                     {/* Desktop Menu */}
